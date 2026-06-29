@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - HAMMANI Hacene</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- html2canvas Library for Image Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        
+        /* A4 Paper setup for screen and print */
+        .a4-paper {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 2rem auto;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* Print styles (for saving as PDF) */
+        @media print {
+            body { 
+                background: white; 
+                margin: 0; 
+                padding: 0; 
+            }
+            .a4-paper { 
+                margin: 0; 
+                box-shadow: none; 
+                width: 100%; 
+                height: 100%; 
+            }
+            .no-print { 
+                display: none !important; 
+            }
+            /* Adjust timeline borders for print if needed */
+            .timeline-border {
+                border-left-color: #bfdbfe !important; /* blue-200 */
+            }
+        }
+
+        /* Section Title Styling */
+        .section-title {
+            color: #0f172a;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Action Buttons (visible on screen only) -->
+    <div class="text-center py-6 no-print bg-white border-b shadow-sm mb-6 sticky top-0 z-50">
+        <h2 class="text-lg font-bold text-gray-700 mb-4">Export Options</h2>
+        <div class="flex justify-center gap-4 flex-wrap px-4">
+            <!-- PDF Button -->
+            <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:-translate-y-1 flex items-center">
+                <i class="fas fa-file-pdf mr-2 text-xl"></i> Download as PDF
+            </button>
+            
+            <!-- Image Button -->
+            <button id="download-img-btn" onclick="downloadAsImage()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:-translate-y-1 flex items-center">
+                <i class="fas fa-image mr-2 text-xl"></i> Download as Image
+            </button>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">Tip for PDF: When the print dialog opens, select "Save as PDF" as the destination and disable "Headers and footers".</p>
+    </div>
+
+    <!-- Resume Container (A4) -->
+    <div id="resume-content" class="a4-paper flex flex-col overflow-hidden bg-white">
+        
+        <!-- Header -->
+        <header class="bg-slate-900 text-white px-10 py-10 relative">
+            <!-- Decorative shape -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600 opacity-20 rounded-bl-full"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-center md:items-start gap-6">
+                <div>
+                    <h1 class="text-5xl font-extrabold uppercase tracking-widest text-white mb-2">HAMMANI <span class="text-blue-400">Hacene</span></h1>
+                    <h2 class="text-2xl text-blue-200 font-semibold mb-4">Human Resources Manager</h2>
+                </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="relative z-10 flex flex-wrap gap-x-6 gap-y-3 mt-4 text-sm text-gray-300 pt-4 border-t border-slate-700">
+                <div class="flex items-center"><i class="fas fa-envelope mr-2 text-blue-400 text-lg"></i> hacene4731@gmail.com</div>
+                <div class="flex items-center"><i class="fas fa-phone mr-2 text-blue-400 text-lg"></i> 0792445515</div>
+                <div class="flex items-center"><i class="fab fa-whatsapp mr-2 text-blue-400 text-lg"></i> WhatsApp</div>
+                <div class="flex items-center"><i class="fab fa-linkedin mr-2 text-blue-400 text-lg"></i> linkedin.com/in/hacene31</div>
+            </div>
+        </header>
+
+        <!-- Main Content (Two Columns) -->
+        <div class="flex flex-col md:flex-row flex-grow">
+            
+            <!-- Left Column (Main Content: Profile, Experience, Projects) -->
+            <main class="w-full md:w-2/3 p-10 pt-8">
+                
+                <!-- Professional Profile -->
+                <section class="mb-10">
+                    <h3 class="section-title text-2xl"><i class="fas fa-user-tie mr-2 text-blue-600"></i> Profile</h3>
+                    <p class="text-gray-700 leading-relaxed text-justify text-sm font-medium">
+                        Human Resources Manager holding a Master's and Bachelor's degree from University of Oran 2. Experienced through fieldwork and internships at major institutions such as Sonatrach, Naftal, and Sonelgaz, covering payroll administration, strategic planning, and supply management. Technically proficient in Microsoft Office and video editing tools, distinguished by management and leadership skills, with the ability to communicate effectively in Arabic, English, and French.
+                    </p>
+                </section>
+
+                <!-- Professional Experience -->
+                <section class="mb-10">
+                    <h3 class="section-title text-2xl"><i class="fas fa-briefcase mr-2 text-blue-600"></i> Experience</h3>
+                    <div class="relative border-l-2 border-blue-100 pl-6 space-y-7 mr-4 timeline-border">
+                        
+                        <!-- Experience 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow"></span>
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">HR Management & Strategy</h4>
+                                <span class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">Oct 2025 - May 2026</span>
+                            </div>
+                            <div class="text-blue-600 text-sm font-bold mb-2 flex items-center">
+                                <i class="fas fa-building mr-2"></i> Hyproc Shipping Company (Internship)
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">Conducted an in-depth study on effective human resources management and the implementation of modern strategic plans.</p>
+                        </div>
+
+                        <!-- Experience 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white"></span>
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Enterprise Case Study</h4>
+                                <span class="text-xs font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-full">Jun 2024 - Aug 2024</span>
+                            </div>
+                            <div class="text-gray-700 text-sm font-bold mb-2 flex items-center">
+                                <i class="fas fa-building mr-2 text-blue-500"></i> Naftal (Internship)
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">Trained on administrative mechanisms, identifying official documents, and establishing their specific standards.</p>
+                        </div>
+
+                        <!-- Experience 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white"></span>
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Payroll Administration</h4>
+                                <span class="text-xs font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-full">Jan 2024 - Feb 2024</span>
+                            </div>
+                            <div class="text-gray-700 text-sm font-bold mb-2 flex items-center">
+                                <i class="fas fa-building mr-2 text-blue-500"></i> Sonelgaz - Ouargla (Internship)
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">Familiarized with the payroll calculation system and employee dues calculation in Ouargla city.</p>
+                        </div>
+
+                        <!-- Experience 4 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white"></span>
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">General Management & Supervision</h4>
+                                <span class="text-xs font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-full">2016 - 2026</span>
+                            </div>
+                            <div class="text-gray-700 text-sm font-bold mb-2 flex items-center">
+                                <i class="fas fa-store mr-2 text-blue-500"></i> Commercial Stores & Industrial Workshops
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">10 years of professional experience in commerce and management, including directing and supervising commercial stores and industrial workshops (baby supplies, plastic packaging, and sewing sectors).</p>
+                        </div>
+
+                        <!-- Experience 5 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white"></span>
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Volunteer Administration</h4>
+                                <span class="text-xs font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-full">Jan 2022 - Mar 2022</span>
+                            </div>
+                            <div class="text-gray-700 text-sm font-bold mb-2 flex items-center">
+                                <i class="fas fa-hands-helping mr-2 text-blue-500"></i> Al-Ishraq Association
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">Volunteer experience providing administrative support within hospital facilities and structures.</p>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section>
+                    <h3 class="section-title text-2xl"><i class="fas fa-project-diagram mr-2 text-blue-600"></i> Notable Projects</h3>
+                    <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 border-l-4 border-l-blue-500 hover:shadow-md transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-gray-900 text-lg">ERP System Development</h4>
+                            <a href="https://orliterp-frontend-nzh1.onrender.com/" target="_blank" class="text-blue-600 bg-blue-100 hover:bg-blue-200 px-3 py-1 rounded-md text-xs font-bold transition flex items-center no-print">
+                                <i class="fas fa-external-link-alt mr-1"></i> View Project
+                            </a>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed text-justify">
+                            A comprehensive Cloud-Based Enterprise Resource Planning (ERP) system, powered by Artificial Intelligence and predictive analytics. The system aims to resolve administrative and financial management issues by providing smart, comprehensive digital solutions targeting Small and Medium Enterprises (SMEs) to improve operational efficiency and increase profitability.
+                        </p>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Right Column (Sidebar: Education, Skills, Languages) -->
+            <aside class="w-full md:w-1/3 bg-slate-50 p-8 pt-8 border-l border-gray-100">
+                
+                <!-- Education -->
+                <section class="mb-10">
+                    <h3 class="section-title text-xl border-blue-400 w-full"><i class="fas fa-graduation-cap mr-2 text-blue-600"></i> Education</h3>
+                    <div class="space-y-6">
+                        <!-- Degree 1 -->
+                        <div class="relative pr-2 border-l-2 border-blue-300 pl-4">
+                            <div class="text-xs font-bold text-blue-600 mb-1 tracking-wider">2025 - 2026</div>
+                            <h4 class="font-bold text-gray-800 text-md">Master in Human Resources Management</h4>
+                            <div class="text-gray-500 text-sm mt-1 font-medium"><i class="fas fa-university mr-1 text-gray-400"></i> University of Oran 2 Mohamed Ben Ahmed</div>
+                        </div>
+                        <!-- Degree 2 -->
+                        <div class="relative pr-2 border-l-2 border-gray-300 pl-4">
+                            <div class="text-xs font-bold text-gray-500 mb-1 tracking-wider">2023 - 2024</div>
+                            <h4 class="font-bold text-gray-800 text-md">Bachelor in Business Administration</h4>
+                            <div class="text-gray-500 text-sm mt-1 font-medium"><i class="fas fa-university mr-1 text-gray-400"></i> University of Oran 2 Mohamed Ben Ahmed</div>
+                        </div>
+                        <!-- Degree 3 -->
+                        <div class="relative pr-2 border-l-2 border-gray-300 pl-4">
+                            <div class="text-xs font-bold text-gray-500 mb-1 tracking-wider">2020 - 2021</div>
+                            <h4 class="font-bold text-gray-800 text-md">Baccalaureate in Experimental Sciences</h4>
+                            <div class="text-gray-500 text-sm mt-1 font-medium"><i class="fas fa-school mr-1 text-gray-400"></i> Ramdane Hammoud High School, Ghardaia</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills -->
+                <section class="mb-10">
+                    <h3 class="section-title text-xl border-blue-400 w-full"><i class="fas fa-cogs mr-2 text-blue-600"></i> Skills & Competencies</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">HR Management</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Payroll Administration</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Strategic Planning</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Microsoft Office Suite</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Video Editing</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Management & Leadership</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Effective Communication</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">High Organizational Sense</span>
+                        <span class="bg-white border border-gray-200 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">Teamwork</span>
+                    </div>
+                </section>
+
+                <!-- Languages -->
+                <section>
+                    <h3 class="section-title text-xl border-blue-400 w-full"><i class="fas fa-language mr-2 text-blue-600"></i> Languages</h3>
+                    <div class="space-y-4 mt-2">
+                        <!-- Language 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-800 mb-1">
+                                <span>Arabic</span>
+                                <span class="text-blue-600 text-xs">Native</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <!-- Language 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-800 mb-1">
+                                <span>English</span>
+                                <span class="text-blue-600 text-xs">Upper Intermediate (B2)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <!-- Language 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold text-gray-800 mb-1">
+                                <span>French</span>
+                                <span class="text-blue-600 text-xs">Elementary (A2)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-400 h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </aside>
+        </div>
+    </div>
+
+    <!-- Script for downloading as image -->
+    <script>
+        function downloadAsImage() {
+            const btn = document.getElementById('download-img-btn');
+            const originalContent = btn.innerHTML;
+            const elementToCapture = document.getElementById('resume-content');
+            
+            // Show loading state
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2 text-xl"></i> Generating...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Temporarily remove border-radius and shadow to make the image look like a flat paper
+            const originalShadow = elementToCapture.style.boxShadow;
+            elementToCapture.style.boxShadow = 'none';
+
+            // Generate canvas
+            html2canvas(elementToCapture, {
+                scale: 2, // High resolution
+                useCORS: true, // Allow loading external fonts/icons
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                // Restore styles
+                elementToCapture.style.boxShadow = originalShadow;
+
+                // Create download link
+                const link = document.createElement('a');
+                link.download = 'Resume_HAMMANI_Hacene.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // Restore button state
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }).catch(error => {
+                console.error('Error generating image:', error);
+                alert('Oops! Something went wrong while generating the image.');
+                
+                // Restore styles and button
+                elementToCapture.style.boxShadow = originalShadow;
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            });
+        }
+    </script>
+</body>
+</html>
